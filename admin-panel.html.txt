@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layers Bakery - Admin Panel</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+body { font-family:sans-serif; background:#f7f7f7; margin:0; padding:20px; }
+
+/* Login form styles */
+.login-container { background:white; padding:40px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.1); width:350px; text-align:center; margin:50px auto; }
+input { width:100%; padding:12px; margin:10px 0; border:1px solid #ddd; border-radius:8px; font-size:16px; }
+button { width:100%; padding:12px; margin-top:10px; border:none; border-radius:8px; background:#ff6b6b; color:white; font-size:16px; cursor:pointer; }
+button:hover { background:#e55b5b; }
+.error { color:red; margin-top:10px; display:none; }
+
+/* Admin Panel */
+#adminPanel { display:none; margin-top:20px; }
+h1 { color:#ff6b6b; text-align:center; margin-bottom:20px; }
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+th, td { border:1px solid #ddd; padding:8px; text-align:center; }
+th { background:#ff6b6b; color:white; }
+button.logout { padding:10px 20px; background:#ff6b6b; color:white; border:none; border-radius:8px; cursor:pointer; }
+button.logout:hover { background:#e55b5b; }
+</style>
+</head>
+<body>
+
+<!-- Login Form -->
+<div id="loginForm" class="login-container">
+    <h1>Admin Login</h1>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <div class="error" id="errorMsg">Invalid username or password</div>
+</div>
+
+<!-- Admin Panel -->
+<div id="adminPanel">
+    <h1>Layers Bakery - Admin Panel</h1>
+    <button class="logout" onclick="logout()">Logout</button>
+    <table>
+        <thead>
+            <tr><th>Order #</th><th>Name</th><th>Phone</th><th>Address</th><th>Items</th><th>Instructions</th></tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+    </table>
+</div>
+
+<script>
+// ✅ Admin credentials
+const ADMIN_USERNAME = "zakakhan123456";
+const ADMIN_PASSWORD = "03474506196";
+
+// If already logged in, show panel
+if(sessionStorage.getItem('adminLoggedIn') === 'true'){
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    loadOrders();
+}
+
+// Login function
+function login() {
+    const user = document.getElementById('username').value.trim();
+    const pass = document.getElementById('password').value.trim();
+
+    if(user === ADMIN_USERNAME && pass === ADMIN_PASSWORD) {
+        sessionStorage.setItem('adminLoggedIn', 'true');
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        loadOrders();
+    } else {
+        document.getElementById('errorMsg').style.display = 'block';
+    }
+}
+
+// Logout function
+function logout() {
+    sessionStorage.removeItem('adminLoggedIn');
+    location.reload();
+}
+
+// Load orders from localStorage
+function loadOrders() {
+    const ordersBody = document.getElementById('ordersBody');
+    ordersBody.innerHTML = '';
+    let orders = JSON.parse(localStorage.getItem('layersOrders')) || [];
+    orders.forEach(order => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${order.orderNumber}</td>
+            <td>${order.customerName}</td>
+            <td>${order.customerPhone}</td>
+            <td>${order.customerAddress}</td>
+            <td>${order.items.map(i=>i.name+' x'+i.quantity).join(', ')}</td>
+            <td>${order.specialInstructions || '-'}</td>
+        `;
+        ordersBody.appendChild(tr);
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layers Bakery - Order Online | Lahore, Pakistan</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ---------------- General Styles ---------------- */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {font-family:'Poppins', sans-serif; color:#333; background:#fdfdfd;}
+a {text-decoration:none;}
+header {background: linear-gradient(135deg,#ff6b6b,#ffa726); color:white; padding:1rem 0; position:fixed; width:100%; top:0; z-index:1000; box-shadow:0 2px 20px rgba(255,107,107,0.3);}
+nav {display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:0 2rem;}
+.logo {font-family:'Dancing Script',cursive; font-size:2.2rem; font-weight:700;}
+.nav-links {display:flex; list-style:none; gap:2rem;}
+.nav-links a,.cart-btn {color:white; font-weight:500;}
+.nav-links a:hover,.cart-btn:hover {color:#ffd700;}
+.cart-container{position:relative;}
+.cart-btn{padding:0.8rem 1.5rem; border-radius:30px; background: rgba(255,255,255,0.2); border:2px solid rgba(255,255,255,0.3); display:flex; align-items:center; gap:0.5rem; cursor:pointer;}
+.cart-count{background:#fff; color:#ff6b6b; border-radius:50%; width:24px;height:24px; display:flex; align-items:center; justify-content:center; font-weight:700; position:absolute; top:-8px; right:-8px;}
+
+/* Modals, Cart, Checkout, Success (same as you provided) */
+.modal{display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); z-index:2000; backdrop-filter:blur(5px);}
+.modal-content{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; width:90%; max-width:600px; border-radius:20px; max-height:90vh; overflow-y:auto;}
+.modal-header{padding:1.5rem; background: linear-gradient(135deg,#ff6b6b,#ffa726); color:white; display:flex; justify-content:space-between; align-items:center;}
+.close-modal{background:none; border:none; font-size:1.8rem; cursor:pointer; color:rgba(255,255,255,0.8);}
+.cart-items{padding:1rem 2rem;}
+.cart-item{display:flex; align-items:center; gap:1rem; padding:1rem 0; border-bottom:1px solid #eee;}
+.cart-item-info h4{margin-bottom:0.3rem;}
+.cart-item-price{color:#ff6b6b; font-weight:600;}
+.quantity-controls{display:flex; align-items:center; gap:0.5rem; background:#f8f9fa; padding:0.4rem; border-radius:25px;}
+.qty-btn,.qty-input{width:35px; height:35px; border:1px solid #ddd; background:white; border-radius:50%; text-align:center; font-weight:600; cursor:pointer;}
+.remove-item{background:#ff4444; color:white; border:none; padding:0.4rem 0.8rem; border-radius:20px; cursor:pointer; font-size:0.85rem;}
+.cart-total{padding:1.5rem 2rem; background:#f8f9fa; text-align:center; border-top:3px solid #ff6b6b;}
+.total-price{font-size:1.8rem; font-weight:700; color:#ff6b6b; margin-bottom:1rem;}
+.checkout-form{padding:1.5rem 2rem;}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block; margin-bottom:0.3rem; font-weight:500;}
+.form-group input,.form-group textarea{width:100%; padding:0.8rem; border:2px solid #eee; border-radius:12px; font-family:inherit;}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:#ff6b6b;}
+.btn-primary,.btn-success{width:100%; padding:1rem; border:none; border-radius:15px; font-size:1rem; font-weight:600; cursor:pointer; transition:0.3s;}
+.btn-primary{background: linear-gradient(135deg,#ff6b6b,#ffa726); color:white;}
+.btn-success{background: linear-gradient(135deg,#4caf50,#45a049); color:white;}
+.success-modal{text-align:center; padding:2rem;}
+.success-icon{font-size:3rem; color:#4caf50; margin-bottom:1rem;}
+.success-title{font-size:1.8rem; margin-bottom:0.5rem;}
+.order-number{background:#e8f5e8;color:#2e7d32;padding:0.8rem;border-radius:10px;font-weight:600;margin:1rem 0;}
+.hero{background: linear-gradient(rgba(255,107,107,0.85),rgba(255,167,38,0.85)); height:90vh; display:flex; align-items:center; justify-content:center; text-align:center; margin-top:70px; flex-direction:column; color:white; padding:0 1rem;}
+.hero h1{font-family:'Dancing Script',cursive; font-size:3.5rem; margin-bottom:1rem;}
+.hero p{font-size:1.2rem; margin-bottom:1.5rem;}
+.container{max-width:1200px;margin:0 auto; padding:0 1rem;}
+section{padding:80px 0;}
+h2{font-size:2.5rem; text-align:center; margin-bottom:2rem; color:#ff6b6b; font-family:'Dancing Script',cursive;}
+.products-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem;}
+.product-card{background:white;border-radius:20px; overflow:hidden; box-shadow:0 10px 25px rgba(255,107,107,0.2); transition:0.3s;}
+.product-card:hover{transform:translateY(-5px);}
+.product-info{padding:1.5rem; text-align:center;}
+.product-info h3{font-size:1.4rem;margin-bottom:0.5rem;color:#333;}
+.price{font-size:1.2rem; font-weight:700;color:#ff6b6b;margin:0.5rem 0;}
+.add-to-cart{background: linear-gradient(135deg,#ff6b6b,#ffa726); color:white;border:none;padding:0.8rem 1rem;border-radius:25px;font-size:0.95rem;font-weight:600;cursor:pointer;width:100%; transition:0.3s;margin-top:0.5rem;}
+.add-to-cart:hover:not(.in-cart){transform:translateY(-2px); box-shadow:0 5px 15px rgba(255,107,107,0.4);}
+.add-to-cart.in-cart{background:#4caf50; cursor:default;}
+#contact {background:#fff;}
+.contact-info{display:flex; flex-direction:column; gap:1rem; max-width:600px; margin:0 auto; text-align:center;}
+.contact-info h3{color:#ff6b6b; margin-bottom:0.5rem;}
+.contact-info p{font-weight:500;}
+</style>
+</head>
+<body>
+<!-- Header -->
+<header>
+<nav>
+<div class="logo">🍰 Layers Bakery</div>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Menu</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="cart-container">
+<a class="cart-btn" onclick="toggleCart()">
+<i class="fas fa-shopping-cart"></i> Cart
+<div class="cart-count" id="cartCount">0</div>
+</a>
+</div>
+</nav>
+</header>
+
+<!-- Cart Modal -->
+<div id="cartModal" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+<button class="close-modal" onclick="closeModal('cartModal')">&times;</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-total">
+<div class="total-price" id="cartTotal">PKR 0</div>
+<button class="btn-primary" onclick="openCheckout()">Proceed to Checkout</button>
+</div>
+</div>
+</div>
+
+<!-- Checkout Modal -->
+<div id="checkoutModal" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3><i class="fas fa-credit-card"></i> Checkout</h3>
+<button class="close-modal" onclick="closeModal('checkoutModal')">&times;</button>
+</div>
+<form id="checkoutForm" class="checkout-form">
+<div class="form-group"><label>Full Name *</label><input type="text" id="customerName" required></div>
+<div class="form-group"><label>Phone Number *</label><input type="tel" id="customerPhone" required></div>
+<div class="form-group"><label>Complete Address *</label><textarea id="customerAddress" rows="3" placeholder="House #, Street, Area, Lahore" required></textarea></div>
+<div class="form-group"><label>Special Instructions</label><textarea id="specialInstructions" rows="2" placeholder="Any special notes..."></textarea></div>
+<button type="submit" class="btn-success">Place Order</button>
+</form>
+</div>
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="modal">
+<div class="modal-content">
+<div class="success-modal">
+<div class="success-icon"><i class="fas fa-check-circle"></i></div>
+<h2 class="success-title">Order Placed Successfully!</h2>
+<div class="order-number" id="orderNumber"></div>
+<p>Your order will be prepared and delivered within 2-3 hours.</p>
+<p>Our baker will call you to confirm details shortly.</p>
+<button class="btn-primary" onclick="newOrder()">New Order</button>
+</div>
+</div>
+</div>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+<h1>Layers Bakery</h1>
+<p>Premium Cakes & Pastries | Fresh Daily in Lahore</p>
+<a href="#products" class="btn-primary" style="margin-top:1rem;">Order Now</a>
+</section>
+
+<!-- Products Section -->
+<section id="products">
+<div class="container">
+<h2>Our Delicious Menu</h2>
+<div class="products-grid">
+<!-- Products -->
+<div class="product-card" data-id="1" data-name="Red Velvet Cake" data-price="2500">
+<div class="product-info"><h3>Red Velvet Cake</h3><div class="price">PKR 2,500</div><p>6 layers moist cake with cream cheese frosting</p><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></div>
+</div>
+<div class="product-card" data-id="2" data-name="Chocolate Lava Cake" data-price="450">
+<div class="product-info"><h3>Chocolate Lava Cake</h3><div class="price">PKR 450</div><p>Warm chocolate with molten center</p><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></div>
+</div>
+<div class="product-card" data-id="3" data-name="Cheese Croissant" data-price="250">
+<div class="product-info"><h3>Cheese Croissant</h3><div class="price">PKR 250</div><p>Flaky pastry with gooey cheese filling</p><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></div>
+</div>
+<div class="product-card" data-id="4" data-name="Tiramisu" data-price="1200">
+<div class="product-info"><h3>Tiramisu</h3><div class="price">PKR 1,200</div><p>Classic Italian coffee dessert</p><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+<div class="container">
+<h2>Contact Us</h2>
+<div class="contact-info">
+<h3>Phone:</h3>
+<p>0347-4506196</p>
+<h3>Email:</h3>
+<p>zakakhan3480@gmail.com</p>
+<h3>Address:</h3>
+<p>Lahore, Pakistan</p>
+</div>
+</div>
+</section>
+
+<script>
+// Cart & Checkout JS
+let cart=JSON.parse(localStorage.getItem('layersCart'))||[];
+function updateCartCount(){document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.quantity,0);}
+function toggleCart(){document.getElementById('cartModal').style.display='block'; updateCartDisplay();}
+function closeModal(id){document.getElementById(id).style.display='none';}
+function addToCart(button){ const card=button.closest('.product-card'); const id=card.dataset.id; const name=card.dataset.name; const price=parseFloat(card.dataset.price); let item=cart.find(i=>i.id==id); if(item){item.quantity++;}else{cart.push({id,name,price,quantity:1});} localStorage.setItem('layersCart',JSON.stringify(cart)); updateCartCount(); updateCartDisplay();}
+function updateCartDisplay(){const container=document.getElementById('cartItems'); container.innerHTML=''; if(cart.length==0){ container.innerHTML='<p>Your cart is empty</p>'; document.getElementById('cartTotal').textContent='PKR 0'; return;} cart.forEach((item,index)=>{ const row=document.createElement('div'); row.className='cart-item'; row.innerHTML=`<div class="cart-item-info"><h4>${item.name}</h4></div><div class="cart-item-price">PKR ${item.price}</div><div class="quantity-controls"><button class="qty-btn" onclick="changeQty(${index},-1)">-</button><div class="qty-input">${item.quantity}</div><button class="qty-btn" onclick="changeQty(${index},1)">+</button></div><button class="remove-item" onclick="removeItem(${index})">Remove</button>`; container.appendChild(row);}); document.getElementById('cartTotal').textContent='PKR '+cart.reduce((s,i)=>s+i.price*i.quantity,0);}
+function changeQty(index,delta){ cart[index].quantity+=delta; if(cart[index].quantity<=0) cart.splice(index,1); localStorage.setItem('layersCart',JSON.stringify(cart)); updateCartCount(); updateCartDisplay();}
+function removeItem(index){ cart.splice(index,1); localStorage.setItem('layersCart',JSON.stringify(cart)); updateCartCount(); updateCartDisplay();}
+function openCheckout(){closeModal('cartModal'); document.getElementById('checkoutModal').style.display='block';}
+document.getElementById('checkoutForm').addEventListener('submit',function(e){e.preventDefault(); if(cart.length==0){alert('Cart is empty!'); return;} const customerName=document.getElementById('customerName').value; const customerPhone=document.getElementById('customerPhone').value; const customerAddress=document.getElementById('customerAddress').value; const specialInstructions=document.getElementById('specialInstructions').value; const orderNum=Math.floor(Math.random()*90000)+10000; const order={orderNumber:orderNum,customerName,customerPhone,customerAddress,specialInstructions,items:cart}; let orders=JSON.parse(localStorage.getItem('layersOrders'))||[]; orders.push(order); localStorage.setItem('layersOrders',JSON.stringify(orders)); closeModal('checkoutModal'); document.getElementById('orderNumber').textContent='Order #'+orderNum; document.getElementById('successModal').style.display='block'; cart=[]; localStorage.setItem('layersCart',JSON.stringify(cart)); updateCartCount(); updateCartDisplay(); });
+function newOrder(){closeModal('successModal');}
+document.addEventListener('DOMContentLoaded',function(){ updateCartCount(); updateCartDisplay(); });
+window.onclick=function(event){const modals=['cartModal','checkoutModal','successModal']; modals.forEach(id=>{const modal=document.getElementById(id); if(event.target===modal) modal.style.display='none';});};
+</script>
+</body>
+</html>
